@@ -70,3 +70,21 @@ mvn package
 Maven automatically executes the required previous steps and creates the JAR or WAR file.
 
 Main purpose: To automate the complete build process and make it consistent and easier.
+
+
+JAR:
+A JAR file is a single compressed package that contains compiled Java classes, resources, and optionally configuration information. Java can use this package to run an application or provide reusable code to another application
+
+WAR:
+1. What is a WAR file?
+WAR stands for Web Application Archive.
+
+A WAR file is a package that contains all the necessary files required to deploy and run a Java web application.
+
+In simple words:
+
+Imagine you develop an Employee Management website using Java, HTML, CSS and JavaScript.
+
+Instead of keeping all the application files separately, you can package them into a single .war file.
+
+That file can then be deployed to a web server such as Apache Tomcat.
