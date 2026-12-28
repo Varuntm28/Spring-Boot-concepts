@@ -1,0 +1,72 @@
+Default Lifecycle Flow
+1. validate
+   
+   Checks whether the project is correctly configured and ready to build.
+2. compile
+   
+   Converts Java source files (.java) into bytecode (.class).
+3. test
+   
+   Runs the unit tests to check whether the application code works correctly.
+4. package
+   
+   Packages the compiled code into a JAR or WAR file.
+5. verify
+   
+   Performs additional checks to verify that the packaged application meets the required quality criteria.
+6. install
+   
+   Stores the generated JAR or WAR file in your local Maven repository.
+7. deploy
+   
+   Publishes the application package to a remote repository for sharing or use by other projects.
+
+
+
+
+Maven:
+   1. What is Maven Lifecycle?
+A Maven Lifecycle is a predefined sequence of steps that Maven follows to build and manage a Java application.
+
+In simple words:
+
+When we develop a Java application, we need to perform several activities:
+1. Check whether the project is ready.
+2. Compile Java files.
+3. Run tests.
+4. Package the application into a JAR or WAR file.
+5. Install the application into the local Maven repository.
+6. Deploy the application when required.
+Instead of performing these activities manually, Maven provides a predefined process called the Lifecycle.
+
+For example:
+
+Imagine you are developing an employee management application.
+
+You write Java code, and then you want to create a JAR file.
+
+Normally, you would need to:
+- Compile all Java files.
+- Check for compilation errors.
+- Run test cases.
+- Package the compiled files into a JAR.
+Maven Lifecycle organizes these activities into a sequence and executes them for you.
+2. Why do we need Maven Lifecycle?
+Consider that you have a Java project with 100 Java files.
+
+To build your application, you need to perform multiple operations.
+
+Without Maven:
+- You need to compile the files manually.
+- You need to execute test cases.
+- You need to package the application.
+- You need to manage the build process yourself.
+With Maven:
+
+You can simply execute:
+mvn package
+
+
+Maven automatically executes the required previous steps and creates the JAR or WAR file.
+
+Main purpose: To automate the complete build process and make it consistent and easier.
