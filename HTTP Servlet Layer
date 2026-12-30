@@ -1,0 +1,328 @@
+HTTP Servlet Layer (Request and Response) in Java
+The HTTP Servlet Layer is an important concept to understand before learning Spring Boot because it explains how a Java application communicates with a browser, frontend application, or another system through HTTP.
+
+Let's understand it from the basics, including why it exists, how it works, and where you will use it in real-time projects.
+1. What is the HTTP Servlet Layer?
+First, understand three terms:
+- HTTP: A communication protocol used to exchange data between clients and servers.
+- Servlet: A Java component that handles requests and generates responses.
+- Servlet Layer: The part of a Java web application that receives HTTP requests, processes them, and sends HTTP responses.
+In simple words:
+
+HTTP Servlet Layer acts as a communication bridge between the client and the Java backend application.
+
+For example, imagine you are using a college management application.
+
+You enter a student's ID and click the Search button.
+1. Your browser sends a request to the Java backend.
+2. The servlet receives the request.
+3. It reads the student's ID.
+4. It processes the request, possibly retrieving data from a database.
+5. It sends the student information back to the browser.
+This entire communication is handled through HTTP requests and responses.
+2. Understand the architecture
+1. Client (Browser / Frontend)
+
+User clicks Search Student
+
+HTTP Request
+
+2. HTTP Servlet Layer
+
+Receives request and reads parameters
+
+3. Business Logic Layer
+
+Processes student-related operations
+
+4. Database Layer
+
+Retrieves student information
+
+Data returns through the application layers
+
+5. HTTP Response
+
+Student information returned to the client
+
+
+This is a simplified architecture. In real applications, the servlet container manages servlet execution.
+3. What are Request and Response?
+These are the two most important objects in the Servlet API.
+
+Java provides two interfaces:
+- HttpServletRequest
+- HttpServletResponse
+Let's understand them separately.
+A. HttpServletRequest (req)
+Request means the information sent by the client to the server.
+
+For example, when a user enters:
+http://localhost:8080/students?id=101
+
+
+The browser sends this information to the backend.
+
+The backend can access the request using:
+HttpServletRequest request
+
+
+What information can we get from the request?
+Method	Purpose
+getParameter()	Gets form or query parameter values
+getMethod()	Gets HTTP method (GET, POST, etc.)
+getRequestURI()	Gets requested URL path
+getHeader()	Reads HTTP headers
+getSession()	Gets or creates an HTTP session
+getParameterMap()	Gets all request parameters
+Example:
+String studentId = request.getParameter("id");
+
+
+If the browser sends:
+/students?id=101
+
+
+Then:
+studentId = "101";
+
+
+Notice that the value is returned as a String, even if the ID represents a number.
+
+You can convert it:
+int id = Integer.parseInt(studentId);
+
+
+Why do we use HttpServletRequest?
+
+Because the backend needs to understand what the user is asking for.
+
+Examples:
+- Which student should be searched?
+- Which employee should be updated?
+- What username was entered?
+- Which product should be displayed?
+Without the request object, the servlet would not have a standard way to access the incoming HTTP request information.
+B. HttpServletResponse (resp)
+Response means the information sent by the server back to the client.
+
+After processing the request, the backend needs to communicate the result.
+
+Java provides:
+HttpServletResponse response
+
+
+It allows us to control what the server sends back.
+
+Common methods:
+Method	Purpose
+setContentType()	Specifies response content type
+setStatus()	Sets HTTP status code
+getWriter()	Writes text to the response
+sendRedirect()	Redirects the client to another URL
+setHeader()	Sets response headers
+sendError()	Sends an error response
+Example:
+response.setContentType("text/plain");
+
+PrintWriter out = response.getWriter();
+
+out.println("Student found successfully!");
+
+
+The browser receives:
+Student found successfully!
+
+
+Why do we use HttpServletResponse?
+
+Because the server needs a standard way to return information to the client.
+
+For example:
+- Student details
+- Employee information
+- Login success or failure
+- Error messages
+- JSON data
+- HTML pages
+4. Complete Java Servlet Example
+Now let's combine both request and response.
+
+Imagine you are developing a Student Management System.
+
+The user wants to search for a student using their ID.
+
+Step 1: Create a Servlet
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+@WebServlet("/student")
+
+public class StudentServlet extends HttpServlet {
+
+    @Override
+    protected void doGet(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+
+        // 1. Read request parameter
+        String id = request.getParameter("id");
+
+        // 2. Set response type
+        response.setContentType("text/plain");
+
+        // 3. Get response writer
+        PrintWriter out = response.getWriter();
+
+        // 4. Send response
+        out.println("Student ID: " + id);
+    }
+}
+
+
+Let's understand the important parts.
+
+1. extends HttpServlet
+public class StudentServlet extends HttpServlet
+
+
+This means our class inherits servlet functionality from HttpServlet.
+
+It allows us to handle HTTP methods such as GET and POST.
+
+2. @WebServlet("/student")
+@WebServlet("/student")
+
+
+This maps the servlet to the URL /student.
+
+When someone accesses:
+http://localhost:8080/MyApp/student?id=101
+
+
+The servlet container routes the request to this servlet.
+
+3. doGet()
+protected void doGet(
+    HttpServletRequest request,
+    HttpServletResponse response)
+
+
+This method handles HTTP GET requests.
+
+The servlet container passes two objects:
+- request → Contains incoming request information.
+- response → Used to construct the outgoing response.
+4. getParameter()
+String id = request.getParameter("id");
+
+
+Reads the student ID sent by the browser.
+
+5. getWriter()
+PrintWriter out = response.getWriter();
+
+
+Gets a writer that can send text to the client.
+
+6. out.println()
+out.println("Student ID: " + id);
+
+
+Writes the result into the HTTP response.
+Expected result
+Browser request
+GET
+
+localhost:8080/MyApp/student?id=101
+
+Server response
+200 OK
+Successful response
+
+Student ID: 101
+
+
+Note: To execute this example, you need a servlet container such as Apache Tomcat and the Jakarta Servlet API dependency. The example uses Jakarta Servlet imports, which are used by modern Tomcat versions.
+5. What are GET and POST?
+These are HTTP methods used by clients to communicate their intentions to the server.
+GET method
+Used mainly to retrieve information.
+
+Example:
+GET /students?id=101
+
+
+Meaning: Get student information for ID 101.
+
+In Java:
+@Override
+protected void doGet(
+    HttpServletRequest request,
+    HttpServletResponse response)
+        throws IOException {
+
+    String id = request.getParameter("id");
+
+    response.getWriter().println("Student ID: " + id);
+}
+
+
+POST method
+Used mainly to submit data to the server, commonly to create a resource.
+
+Example:
+POST /students
+
+
+Request body:
+{
+    "name": "Arun",
+    "department": "Computer Science"
+}
+
+
+In a traditional HTML form, we can read the submitted values like this:
+@Override
+protected void doPost(
+    HttpServletRequest request,
+    HttpServletResponse response)
+        throws IOException {
+
+    String name = request.getParameter("name");
+
+    response.getWriter().println(
+        "Student created: " + name
+    );
+}
+
+
+GET	POST
+Mainly retrieves data	Commonly submits or creates data
+Parameters often appear in URL	Form data often appears in request body
+Can be bookmarked	Not normally bookmarked with submitted body
+Should not change server state	Can change server state
+Important: POST is not automatically secure. HTTPS is needed to protect data in transit.
+6. Where is the HTTP Servlet Layer used?
+You will find servlet-based request handling in many Java web applications.
+
+
+Banking applications
+- Receive account balance requests.
+- Process transaction requests.
+- Return account information.
+
+
+
+
+College Management Systems
+- Add students.
+- Search student records.
+- Update department information.
