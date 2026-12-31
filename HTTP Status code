@@ -1,0 +1,405 @@
+1. What are HTTP Status Codes?
+An HTTP Status Code is a three-digit number sent by a server to a client to indicate what happened when the server processed an HTTP request.
+
+In simple words:
+- Client sends a request to the server.
+- Server receives and processes the request.
+- Server sends a response.
+- The status code tells the client whether the request was successful, whether more action is needed, or whether something went wrong.
+Real-world example:
+
+Imagine you visit a website and try to open your profile.
+- If your profile opens successfully → 200 OK
+- If you are not logged in → 401 Unauthorized
+- If the profile does not exist → 404 Not Found
+- If the server encounters an unexpected problem → 500 Internal Server Error
+The status code communicates the result of the request.
+2. Why do we need HTTP Status Codes?
+Imagine a server only sends this response:
+Request completed.
+
+
+How does the client know whether the request succeeded or failed?
+
+It cannot clearly identify the result.
+
+Status codes solve this problem.
+
+They help to:
+1. Identify success: Tell the client whether an operation completed successfully.
+2. Identify errors: Explain whether a problem occurred on the client or server side.
+3. Control application flow: Help the frontend decide what to display next.
+4. Debug applications: Help developers identify problems.
+5. Communicate between systems: Allow different applications to understand the result of API requests.
+3. How do HTTP Status Codes work?
+Let's understand the complete request-response process.
+Client (Browser / Frontend)
+
+Requests employee details
+
+HTTP Request
+
+Server (Java / Servlet / Spring Boot)
+
+Processes the request and checks the data
+
+HTTP Response
+
+Status Code: 200 OK
+
+Employee details returned successfully
+
+Client displays employee details
+
+
+For example, the server might return this HTTP response:
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+    "employeeId": 101,
+    "employeeName": "Arun"
+}
+
+
+Here:
+- HTTP/1.1 → HTTP protocol version.
+- 200 → Status code.
+- OK → Status description.
+- Content-Type → Response data format.
+- JSON object → Actual response data.
+Important: The status code and response body are different. The status code describes the result; the response body contains the actual data or additional information.
+4. Five categories of HTTP Status Codes
+HTTP status codes are divided into five categories based on their first digit. All standard HTTP status codes fall within the range 100–599. 
+MDN+1
+
+1xx
+Informational
+
+Request received; processing continues.
+
+
+2xx
+Success
+
+Request processed successfully.
+
+
+3xx
+Redirection
+
+Further action is needed, usually visiting another URL.
+
+
+4xx
+Client Error
+
+There is a problem with the request or access.
+
+
+5xx
+Server Error
+
+The server failed to complete a valid request.
+
+
+
+Let's understand each category deeply.
+5. 1xx – Informational Status Codes
+These codes indicate that the server has received the initial request and is communicating some intermediate information.
+
+They are generally temporary responses, not the final result.
+Code	Name	Meaning
+100	Continue	Client can continue sending the request.
+101	Switching Protocols	Server agrees to switch communication protocols.
+103	Early Hints	Server sends preliminary information before the final response.
+Example:
+
+Suppose a client is uploading a large file.
+
+The server can respond with 100 Continue to indicate that the client may continue sending the request body.
+
+You will encounter these less frequently when developing ordinary Java applications.
+6. 2xx – Successful Status Codes
+These are returned when a request has been successfully processed.
+
+These are particularly important when developing REST APIs and Spring Boot applications.
+Code	Name	When is it used?
+200	OK	Data retrieved successfully.
+201	Created	A new resource has been created.
+202	Accepted	Request accepted for processing, but processing may not be complete.
+204	No Content	Request succeeded, but there is no response body.
+206	Partial Content	Only part of the requested resource is returned.
+Practical examples:
+
+200 OK – Retrieve employee details
+GET /employees/101
+
+
+Response:
+200 OK
+
+
+{
+    "employeeId": 101,
+    "employeeName": "Arun"
+}
+
+
+201 Created – Create a new employee
+POST /employees
+
+
+Response:
+201 Created
+
+
+{
+    "employeeId": 102,
+    "employeeName": "Ram"
+}
+
+
+204 No Content – Delete an employee
+DELETE /employees/102
+
+
+Response:
+204 No Content
+
+
+The deletion succeeded, so the server does not need to return an employee object.
+
+Important difference:
+- 200 → Request succeeded and may return data.
+- 201 → A new resource was created.
+- 204 → Request succeeded without response content.
+7. 3xx – Redirection Status Codes
+Redirection means the client needs to take additional action to complete the request, often by requesting another URL.
+Code	Name	Meaning
+301	Moved Permanently	Resource has permanently moved to another URL.
+302	Found	Resource is temporarily available at another URL.
+303	See Other	Client should retrieve another URL, usually using GET.
+304	Not Modified	Cached resource has not changed.
+307	Temporary Redirect	Temporarily redirect while preserving the HTTP method.
+308	Permanent Redirect	Permanently redirect while preserving the HTTP method.
+Practical example:
+
+Suppose a website changes its URL.
+
+Old URL:
+www.example.com/old-page
+
+
+New URL:
+www.example.com/new-page
+
+
+The server can respond:
+HTTP/1.1 301 Moved Permanently
+Location: https://www.example.com/new-page
+
+
+The browser understands that the page has permanently moved and follows the new URL.
+
+Where is it used?
+- Website URL changes.
+- Login redirection.
+- Redirecting users after certain operations.
+- Browser caching.
+8. 4xx – Client Error Status Codes
+These codes indicate that the request cannot be fulfilled because of an issue with the request, its data, or the client's access.
+
+These are very important when developing and testing APIs using Postman.
+Code	Name	Meaning
+400	Bad Request	Request contains invalid data or syntax.
+401	Unauthorized	Valid authentication credentials are missing or invalid.
+403	Forbidden	Client is not permitted to access the resource.
+404	Not Found	Requested resource does not exist or is unavailable.
+405	Method Not Allowed	HTTP method is not supported for that endpoint.
+409	Conflict	Request conflicts with the current resource state.
+415	Unsupported Media Type	Server does not support the request's media format.
+422	Unprocessable Content	Request content is understood but cannot be processed.
+429	Too Many Requests	Client has sent too many requests in a given period.
+Let's understand some important ones.
+
+400 – Bad Request
+
+Suppose your API expects an employee age as a number, but the client sends an invalid value.
+{
+    "employeeName": "Arun",
+    "age": "abc"
+}
+
+
+The server may return:
+400 Bad Request
+
+
+Why? Because the submitted data is invalid.
+
+401 – Unauthorized
+
+Suppose you want to access an employee API that requires authentication.
+
+But you haven't provided valid login credentials or an authentication token.
+
+Response:
+401 Unauthorized
+
+
+403 – Forbidden
+
+Suppose a normal employee tries to access an administrator-only API.
+
+The user is authenticated, but does not have permission.
+
+Response:
+403 Forbidden
+
+
+Difference between 401 and 403:
+- 401 → Authentication is missing or invalid.
+- 403 → Access is not permitted.
+404 – Not Found
+
+Suppose you request:
+GET /employees/999
+
+
+But employee ID 999 does not exist.
+
+Response:
+404 Not Found
+
+
+405 – Method Not Allowed
+
+Suppose an API supports only GET requests, but the client sends DELETE.
+DELETE /employees
+
+
+Response:
+405 Method Not Allowed
+
+
+The endpoint exists, but that HTTP method is not supported for it.
+
+409 – Conflict
+
+Suppose your college management system does not allow two students to register with the same unique registration number.
+
+The second registration can return:
+409 Conflict
+
+
+The request conflicts with existing application data.
+9. 5xx – Server Error Status Codes
+These indicate that the server failed to complete a request that it otherwise considers valid.
+Code	Name	Meaning
+500	Internal Server Error	Unexpected error occurred on the server.
+501	Not Implemented	Server does not support the requested functionality.
+502	Bad Gateway	Gateway received an invalid response from an upstream server.
+503	Service Unavailable	Server is temporarily unable to handle requests.
+504	Gateway Timeout	Gateway did not receive a timely response from an upstream server.
+500 – Internal Server Error
+
+Suppose your Java application has an unexpected exception while processing an employee request.
+
+For example:
+int result = 10 / 0;
+
+
+This causes an ArithmeticException.
+
+If your application does not handle the exception properly, the server may return:
+500 Internal Server Error
+
+
+502 – Bad Gateway
+
+Imagine your application communicates with another backend service.
+
+If an intermediate gateway receives an invalid response from that service, it may return 502.
+
+503 – Service Unavailable
+
+Suppose your application is temporarily unavailable because of maintenance or overload.
+
+Response:
+503 Service Unavailable
+
+
+504 – Gateway Timeout
+
+Suppose your application depends on another service, but that service takes too long to respond.
+
+The gateway may return:
+504 Gateway Timeout
+
+
+Important difference:
+- 4xx → Usually investigate the request, input, authentication, or permissions.
+- 5xx → Usually investigate the server, application, database, or dependent services.
+10. How to use HTTP Status Codes in Java Servlet?
+Since you are learning the Servlet layer (HttpServletRequest and HttpServletResponse), let's connect status codes with Java.
+
+In Servlets, we use the HttpServletResponse object to send an HTTP status code to the client.
+Example 1: Sending 200 OK
+import java.io.IOException;
+import jakarta.servlet.http.*;
+
+public class EmployeeServlet extends HttpServlet {
+
+    protected void doGet(
+            HttpServletRequest req,
+            HttpServletResponse resp)
+            throws IOException {
+
+        resp.setStatus(HttpServletResponse.SC_OK);
+
+        resp.setContentType("text/plain");
+
+        resp.getWriter().write("Employee details retrieved successfully");
+    }
+}
+
+
+Let's understand these statements:
+Java code	Purpose
+resp.setStatus()	Sets the HTTP status code.
+SC_OK	Represents status code 200.
+setContentType()	Specifies the response content format.
+getWriter()	Writes response text to the client.
+Example 2: Sending 404 Not Found
+Suppose an employee ID does not exist.
+protected void doGet(
+        HttpServletRequest req,
+        HttpServletResponse resp)
+        throws IOException {
+
+    int employeeId = 999;
+
+    boolean employeeExists = false;
+
+    if (!employeeExists) {
+
+        resp.sendError(
+            HttpServletResponse.SC_NOT_FOUND,
+            "Employee not found"
+        );
+
+        return;
+    }
+}
+
+
+Here:
+- SC_NOT_FOUND represents 404.
+- sendError() sends an error response.
+- return stops further execution of the method.
+Important Servlet methods
+Method	Purpose
+setStatus(200)	Sets the response status.
+sendError(404)	Sends an error response.
+sendRedirect(url)	Redirects the client to another URL, normally with 302.
